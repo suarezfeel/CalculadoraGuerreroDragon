@@ -1,4 +1,5 @@
 package calculadorav1.vista;
+import calculadorav1.historial.FileManager;
 import calculadorav1.modelo.*;
 
 import javax.swing.*;
@@ -6,7 +7,9 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Ellipse2D;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Arrays;
 
 public class CalculadoraV1
@@ -17,6 +20,8 @@ public class CalculadoraV1
 
     // Panel
     private JPanel pnlCalculadora;
+
+    private Historial historial = new Historial();
 
     // Campo de texto
     private JTextField txtOperacion;
@@ -472,6 +477,7 @@ public class CalculadoraV1
                     else {
                         resultadoFinal = String.valueOf(total);
                     }
+                    historial.guardar(texto, resultadoFinal);
                     txtOperacion.setText(resultadoFinal);
 
                 } catch (ArithmeticException exception) { // Excepción de división o residuo entre 0.
@@ -523,6 +529,54 @@ public class CalculadoraV1
                 txtOperacion.setText(texto);
             }
         });
+        btnHistorial.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                final var registros = historial.obtener();
+
+                if (registros.isEmpty()) {
+                    JOptionPane.showMessageDialog(
+                            pnlCalculadora,
+                            "Aún no hay operaciones guardadas en el historial.",
+                            "Historial",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+                    return;
+                }
+
+                String mensaje = "";
+                for (int i = 0; i < registros.size(); i++) {
+                    mensaje = mensaje + registros.get(i) + "\n";
+                }
+
+                JOptionPane.showMessageDialog(
+                        pnlCalculadora,
+                        mensaje,
+                        "Historial de operaciones",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+        });
+    }
+    public class Historial {
+
+        private final File archivo = new File("src/calculadorav1/historial/Ouput");
+
+        public void guardar(String operacion, String resultadoFinal) {
+            final var registrosPrevios = FileManager.leerArchivo(archivo);
+            final var nuevaLista = new ArrayList<String>(registrosPrevios);
+            nuevaLista.add(operacion + " = " + resultadoFinal);
+
+            FileManager.escribirArchivo(archivo, nuevaLista);
+        }
+
+        public List<String> obtener() {
+            return FileManager.leerArchivo(archivo);
+        }
+
+        public void limpiar() {
+            FileManager.escribirArchivo(archivo, List.of());
+        }
     }
     public static void main(String[] args)
     {

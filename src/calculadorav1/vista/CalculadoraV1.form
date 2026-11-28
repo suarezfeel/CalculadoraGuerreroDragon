@@ -3,7 +3,7 @@
   <grid id="27dc6" binding="pnlCalculadora" layout-manager="GridLayoutManager" row-count="8" column-count="4" same-size-horizontally="false" same-size-vertically="false" hgap="12" vgap="12">
     <margin top="20" left="16" bottom="20" right="16"/>
     <constraints>
-      <xy x="20" y="20" width="595" height="650"/>
+      <xy x="20" y="20" width="888" height="881"/>
     </constraints>
     <properties>
       <background color="-14935010"/>
