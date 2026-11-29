@@ -7,10 +7,6 @@ public class Multiplicacion extends OperacionMatematica
     {
         return numeroOperadoA * numeroOperadoB;
     }
-    @Override
-    public void registrarOperacion() {
-        return;
-    }
     public Multiplicacion(double numeroOperadoA, double numeroOperadoB){
         super(numeroOperadoA, numeroOperadoB);
     }

@@ -5,7 +5,6 @@ public abstract class OperacionMatematica
     protected double numeroOperadoA;
     protected double numeroOperadoB;
     public abstract double ejecutar();
-    public abstract void registrarOperacion();
 
     public OperacionMatematica(double numeroOperadoA, double numeroOperadoB)
     {

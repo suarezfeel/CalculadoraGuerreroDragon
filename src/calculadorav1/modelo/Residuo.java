@@ -15,9 +15,4 @@ public class Residuo  extends OperacionMatematica {
             throw new ArithmeticException("No puede sacarse el residuo entre 0.");
         }
     }
-
-    @Override
-    public void registrarOperacion(){
-        return;
-    }
 }

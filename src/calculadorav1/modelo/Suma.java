@@ -12,9 +12,4 @@ public class Suma extends OperacionMatematica
     {
         return numeroOperadoA + numeroOperadoB;
     }
-
-    @Override
-    public void registrarOperacion(){
-        return;
-    }
 }

@@ -12,8 +12,4 @@ public class Resta extends OperacionMatematica
         return numeroOperadoA - numeroOperadoB;
     }
 
-    @Override
-    public void registrarOperacion() {
-        return;
-    }
 }

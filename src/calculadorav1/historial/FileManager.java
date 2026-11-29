@@ -12,41 +12,41 @@ public class FileManager {
     public static List<String> leerArchivo(File archivo){
         //lista que almacena el contenido del archivo
         //var palabra reservada para palabra global
-        final var lista=new ArrayList<String>();
+        final var lista = new ArrayList<String>();
 
-        try{
-            final var scanner=new Scanner(archivo);
+        try {
+            final var scanner = new Scanner(archivo);
 
-            //lee el archivo mientras exista mas lineas
-            while(scanner.hasNextLine()){
+            // Lee el archivo mientras existan más líneas
+            while (scanner.hasNextLine()) {
                 lista.add(scanner.nextLine());
             }
 
             scanner.close();
 
-        }catch(FileNotFoundException e){
-            System.err.println("Error al abrir el archivo"+e.getMessage());
+        } catch (FileNotFoundException e) {
+            System.err.println("Error al abrir el archivo. " + e.getMessage());
         }
         return lista;
     }
 
 
     public static void escribirArchivo(File archivo, List<String>lista){
-        try{
-            final var escribirArchiv=new FileWriter(archivo);
+        try {
+            final var escribirArchivo = new FileWriter(archivo);
 
-            //for para recorrer el archivo
+            // For para recorrer el archivo
             for (var linea:lista){
-                //este lee linea por linea con un salto de linea
+                // Este lee linea por linea con un salto de linea
                 final var lineaEscribir=String.format("%s%n", linea);
-                //se escribe en este archivo
-                escribirArchiv.write(lineaEscribir);
+                // Se escribe en este archivo
+                escribirArchivo.write(lineaEscribir);
             }
-            //cerramos el archivo para decir que ya se termino el proceso
-            escribirArchiv.close();
+            // Cerramos el archivo para decir que ya se terminó el proceso
+            escribirArchivo.close();
 
-        }catch(IOException e){
-            System.err.println("error al escribir el archivo"+e.getMessage());
+        } catch(IOException e) {
+            System.err.println("Error al escribir en el archivo. " + e.getMessage());
         }
     }
 }

@@ -17,9 +17,4 @@ public class Division extends OperacionMatematica
             throw new ArithmeticException("No puede dividirse entre 0.");
         }
     }
-
-    @Override
-    public void registrarOperacion() {
-        return;
-    }
 }
