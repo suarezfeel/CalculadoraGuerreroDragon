@@ -1,5 +1,6 @@
 package calculadorav1.vista;
 import calculadorav1.historial.FileManager;
+import calculadorav1.historial.RegistrarOperaciones;
 import calculadorav1.modelo.*;
 
 import javax.swing.*;
@@ -10,18 +11,18 @@ import java.awt.geom.Ellipse2D;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Arrays;
 
 public class CalculadoraV1
 {
+    //Instancias de clases para ejecucion y registro
+    private RegistrarOperaciones historial = new RegistrarOperaciones();
+    private EjecutarOperacion ejecutarOperacion = new EjecutarOperacion();
 
     // Boolean modo claro/oscuro
     private boolean modoOscuro = true;
 
     // Panel
     private JPanel pnlCalculadora;
-
-    private Historial historial = new Historial();
 
     // Campo de texto
     private JTextField txtOperacion;
@@ -298,6 +299,7 @@ public class CalculadoraV1
                 }
             }
         });
+        // Listeners de botones de números, funciones (AC, Calc) y operaciones
         btnUno.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -414,6 +416,7 @@ public class CalculadoraV1
             }
         });
 
+        // Listener del botón igual encargado de ejecutar la operación en pantalla.
         btnIgual.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -421,62 +424,7 @@ public class CalculadoraV1
                 if (texto.isEmpty()) return;
 
                 try {
-                    // Separa números y operadores manteniendo el signo negativo unido al número
-                    String[] separarOperacion = texto.split("(?<=[0-9])(?=[+\\-x/%])|(?<=[0-9][+\\-x/%])");
-                    ArrayList<String> partes = new ArrayList<>(Arrays.asList(separarOperacion));
-
-                    // 1. Primera pasada: Multiplicación, División y Residuo (mayor jerarquía)
-                    for (int i = 1; i < partes.size(); i += 2) {
-                        String operacion = partes.get(i);
-                        if (operacion.equals("x") || operacion.equals("/") || operacion.equals("%")) {
-                            double numeroA = Double.parseDouble(partes.get(i - 1));
-                            double numeroB = Double.parseDouble(partes.get(i + 1));
-                            OperacionMatematica op = null;
-
-                            switch (operacion) {
-                                case "x":
-                                    op = new Multiplicacion(numeroA, numeroB); break;
-                                case "/":
-                                    op = new Division(numeroA, numeroB);       break;
-                                case "%":
-                                    op = new Residuo(numeroA, numeroB);        break;
-                            }
-
-                            // Reemplaza "numeroA", "operador", "numeroB" por el resultado
-                            partes.set(i - 1, String.valueOf(op.ejecutar()));
-                            partes.remove(i);
-                            partes.remove(i);
-                            i -= 2; // Retrocede el índice porque la lista se encogió
-                        }
-                    }
-
-                    // 2. Segunda pasada: Suma y Resta (menor jerarquía)
-                    double total = Double.parseDouble(partes.get(0));
-                    for (int i = 1; i < partes.size(); i += 2) {
-                        String operacion = partes.get(i);
-                        double numeroB = Double.parseDouble(partes.get(i + 1));
-                        OperacionMatematica op = null;
-
-                        switch (operacion) {
-                            case "+":
-                                op = new Suma(total, numeroB);  break;
-                            case "-":
-                                op = new Resta(total, numeroB); break;
-                        }
-
-                        if (op != null) {
-                            total = op.ejecutar();
-                        }
-                    }
-
-                    // Evita mostrar ".0" si el resultado es entero
-                    String resultadoFinal;
-                    if (total % 1 == 0) {
-                        resultadoFinal = String.valueOf((long) total);
-                    }
-                    else {
-                        resultadoFinal = String.valueOf(total);
-                    }
+                    String resultadoFinal = ejecutarOperacion.ejecutar(texto);
                     historial.guardar(texto, resultadoFinal);
                     txtOperacion.setText(resultadoFinal);
 
