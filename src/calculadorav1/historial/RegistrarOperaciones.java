@@ -9,7 +9,7 @@ public class RegistrarOperaciones {
     private final File archivo;
 
     public RegistrarOperaciones() {
-        this.archivo = new File("src/calculadorav1/historial/Ouput");
+        this.archivo = new File("src/calculadorav1/historial/Output.txt");
     }
 
     public RegistrarOperaciones(File archivo) {

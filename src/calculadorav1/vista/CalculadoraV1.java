@@ -1,5 +1,4 @@
 package calculadorav1.vista;
-import calculadorav1.historial.FileManager;
 import calculadorav1.historial.RegistrarOperaciones;
 import calculadorav1.modelo.*;
 
@@ -8,10 +7,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Ellipse2D;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-
 public class CalculadoraV1
 {
     //Instancias de clases para ejecucion y registro
@@ -89,6 +84,7 @@ public class CalculadoraV1
         btnEstilos = new BotonRedondeado(25);
         btnHuevo = new BotonRedondeado(25);
     }
+    // Clase estática (para que no dependa de instancia de calculadora) encargada de definir cómo se crearán los botones circulares
     public static class BotonRedondeado extends JButton
     {
         private Shape forma;
@@ -440,6 +436,7 @@ public class CalculadoraV1
                 }
             }
         });
+        // Listener del botón adicional con un "easter egg"
         btnHuevo.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -447,7 +444,7 @@ public class CalculadoraV1
                 Dimension tamanoCalculadora = frameActual.getSize();
                 frameActual.dispose();
 
-                // 2. Crear easter con ese mismo tamaño fijo
+                // Crea easter con el mismo tamaño fijo de calculadora
                 JFrame frameEaster = new JFrame("Easter");
                 frameEaster.setContentPane(new easter().pnlEaster);
                 frameEaster.setSize(tamanoCalculadora); // Mismo ancho y alto que la calculadora
@@ -505,26 +502,6 @@ public class CalculadoraV1
                 );
             }
         });
-    }
-    public class Historial {
-
-        private final File archivo = new File("src/calculadorav1/historial/Ouput");
-
-        public void guardar(String operacion, String resultadoFinal) {
-            final var registrosPrevios = FileManager.leerArchivo(archivo);
-            final var nuevaLista = new ArrayList<String>(registrosPrevios);
-            nuevaLista.add(operacion + " = " + resultadoFinal);
-
-            FileManager.escribirArchivo(archivo, nuevaLista);
-        }
-
-        public List<String> obtener() {
-            return FileManager.leerArchivo(archivo);
-        }
-
-        public void limpiar() {
-            FileManager.escribirArchivo(archivo, List.of());
-        }
     }
     public static void main(String[] args)
     {
