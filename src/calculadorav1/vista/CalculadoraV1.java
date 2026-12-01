@@ -454,6 +454,8 @@ public class CalculadoraV1
                 frameEaster.setVisible(true);
             }
         });
+
+        // Listener del boton encargado de convertir en positivo o negativo el ultimo numero operado
         btnMasMenos.addActionListener(new ActionListener()
         {
             @Override
@@ -474,6 +476,8 @@ public class CalculadoraV1
                 txtOperacion.setText(texto);
             }
         });
+
+        // Listener del boton encargado de mostrar el historial de operaciones
         btnHistorial.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -503,6 +507,7 @@ public class CalculadoraV1
             }
         });
     }
+    // Metodo main encargado de invocar la interfaz de la calculadora
     public static void main(String[] args)
     {
         JFrame frame = new JFrame("CalculadoraV1");

@@ -10,8 +10,8 @@ import java.util.Scanner;
 
 public class FileManager {
     public static List<String> leerArchivo(File archivo){
-        //lista que almacena el contenido del archivo
-        //var palabra reservada para palabra global
+        // Lista que almacena el contenido del archivo
+        // Var palabra reservada para variable global
         final var lista = new ArrayList<String>();
 
         try {

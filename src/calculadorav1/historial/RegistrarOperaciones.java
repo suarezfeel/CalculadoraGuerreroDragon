@@ -6,6 +6,7 @@ import java.util.List;
 
 public class RegistrarOperaciones {
 
+    // Atributo de la ruta de archivo con la que se abrirá para escribir el historial
     private final File archivo;
 
     public RegistrarOperaciones() {
@@ -20,6 +21,7 @@ public class RegistrarOperaciones {
         return archivo;
     }
 
+    // Metodo principal para el registro de operaciones con uso de ArrayList
     public void guardar(String operacion, String resultadoFinal) {
         final var registrosPrevios = FileManager.leerArchivo(archivo);
         final var nuevaLista = new ArrayList<String>(registrosPrevios);

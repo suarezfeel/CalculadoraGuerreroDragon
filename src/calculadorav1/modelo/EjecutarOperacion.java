@@ -5,6 +5,7 @@ import java.util.Arrays;
 
 public class EjecutarOperacion {
 
+    // Clase encargada de ser invocada para realizar las operaciones
     private String expresion;
     private String resultadoFinal;
 
