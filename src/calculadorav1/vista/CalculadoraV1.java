@@ -1,3 +1,11 @@
+/*
+ * Archivo: CalculadoraV1.java
+ * Autor: Juan Esteban Suarez Cardenas
+ * Autor 2: Jordan Alejandro Martinez Soto
+ * Fecha: 01/12/2026
+ * Curso: Fundamentos de Porgramacion Orientada a Objetos
+ * Descripción: Proyecto de calculadora funcional con FPOO y Pilares de POO. Uso de Java Swing
+ */
 package calculadorav1.vista;
 import calculadorav1.historial.RegistrarOperaciones;
 import calculadorav1.modelo.*;
